@@ -2,7 +2,6 @@
 $euros = "";
 $dolares = "";
 $error = "";
-const CAMBIO = 1.08;
 $enviado = isset($_POST['euros']);
 if ($enviado) {
     $euros = trim($_POST['euros']);

@@ -1,6 +1,7 @@
 <?php
-require_once 'partes/logica.php';
-include 'partes/config.php';
+require 'partes/config.php';
+require 'partes/logica.php';
+
 $titulo = "Conversor de Moneda";
 ?>
 <!DOCTYPE html>
