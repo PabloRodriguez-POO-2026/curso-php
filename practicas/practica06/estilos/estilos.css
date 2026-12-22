@@ -1,0 +1,47 @@
+        
+        
+        body {
+            font-family: sans-serif;
+            background-color: #F4F7F6;
+            padding: 24px;
+        }
+        h1 {
+            text-align: center;
+        }
+
+        .caja {
+            margin: 0 auto;
+            width: 380px;
+            background-color: #FFFFFF;
+            border: 2px solid #163c7d;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: sans-serif;
+        }
+
+        .titulo {
+            margin-top: 0;
+            color: #167d78;
+        }
+
+        .tabla {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+        }
+
+        .tabla th,
+        .tabla td {
+            border: 1px solid #D5DEE3;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .tabla th {
+            background-color: #165b7d;
+            color: #FFFFFF;
+        }
+
+        .tabla td.num {
+            text-align: right;
+        }

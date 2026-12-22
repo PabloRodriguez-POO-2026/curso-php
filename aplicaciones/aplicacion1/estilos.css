@@ -1,0 +1,311 @@
+:root {
+    --bg-page: #f5f3ef;
+    --bg-card: #ffffff;
+    --bg-field: #faf9f7;
+    --text-main: #1f2421;
+    --text-muted: #5c6660;
+    --accent: #b4532a;
+    --accent-hover: #93401d;
+    --accent-soft: rgba(180, 83, 42, 0.12);
+    --border: #dfd9cf;
+    --border-focus: #b4532a;
+    --radius-card: 16px;
+    --radius-field: 10px;
+    --shadow-card: 0 18px 40px -18px rgba(31, 36, 33, 0.16);
+    --transition: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top right, rgba(180, 83, 42, 0.08), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(31, 36, 33, 0.05), transparent 50%),
+        var(--bg-page);
+}
+
+/* Cabecera */
+body > div:first-of-type {
+    max-width: 680px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text-main);
+}
+
+/* Tarjeta contenedora del formulario */
+body > div:last-of-type {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.25rem;
+}
+
+/* Grupos de campos */
+form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Campos a ancho completo en escritorio */
+form > div:nth-child(1),
+form > div:nth-child(2),
+form > div:nth-child(7),
+form > div:nth-child(8),
+form > div:nth-child(9) {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Inputs, select y textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--bg-field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-field);
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+input[type="date"]:hover,
+input[type="number"]:hover,
+select:hover,
+textarea:hover {
+    border-color: #c8bfb2;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background-color: var(--bg-card);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Selector de zona (radios + labels en línea) */
+form > div:nth-child(7) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0.9rem;
+    background-color: var(--bg-field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-field);
+}
+
+form > div:nth-child(7) > label:first-child {
+    width: 100%;
+    margin-bottom: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    border: 2px solid #b5aba0;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+input[type="radio"]::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform var(--transition);
+    background-color: #ffffff;
+}
+
+input[type="radio"]:checked {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+input[type="radio"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input[type="radio"] + label {
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 0.5rem;
+}
+
+/* Botón de envío */
+form > div:last-child {
+    margin-top: 0.35rem;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    background-color: var(--accent);
+    border: none;
+    border-radius: var(--radius-field);
+    cursor: pointer;
+    transition: background-color var(--transition), transform 120ms ease, box-shadow var(--transition);
+}
+
+input[type="submit"]:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 8px 20px -8px rgba(180, 83, 42, 0.55);
+}
+
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+input[type="submit"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+/* Comprobante de reserva (resumen.php) */
+.comprobante {
+    text-align: left;
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.comprobante h2 {
+    margin: 0 0 1.25rem;
+    color: var(--text-main);
+}
+
+.bloque {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.bloque:last-of-type {
+    border-bottom: none;
+}
+
+.bloque h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.bloque p {
+    margin: 0.2rem 0;
+}
+
+.comprobante a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-field);
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    transition: background-color var(--transition);
+}
+
+.comprobante a:hover {
+    color: #ffffff;
+    background-color: var(--accent-hover);
+}
+
+
+
+/* Responsive móvil */
+@media (max-width: 600px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form > div {
+        grid-column: 1 / -1;
+    }
+}
+

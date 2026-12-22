@@ -1,0 +1,60 @@
+body {
+    font-family: sans-serif;
+    background-color: #F4F7F6;
+    padding: 16px;
+}
+
+.caja {
+    width: 420px;
+    background-color: #FFFFFF;
+    border: 2px solid #167D57;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px 0;
+}
+
+.titulo {
+    color: #167D57;
+    margin: 0 0 10px 0;
+}
+
+.campo {
+    margin: 0 0 10px 0;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+}
+
+.campo input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #9AA9AF;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.boton {
+    background-color: #167D57;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+.resultado {
+    background-color: #E7F6EF;
+    border-left: 4px solid #167D57;
+    padding: 8px 12px;
+    margin: 0 0 8px 0;
+}
+
+.aviso {
+    background-color: #FFF3CD;
+    border-left: 4px solid #E0A800;
+    padding: 8px 12px;
+    margin: 0 0 8px 0;
+}

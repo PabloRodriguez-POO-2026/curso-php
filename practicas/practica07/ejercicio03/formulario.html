@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <h1>Calculadora de rectángulos</h1>
+    <div class="caja">
+        <form action="recibir.php" method="get">
+            <div class="campo">
+                <label for="base">Base:</label>
+                <input type="number" step="any" name="base" id="base" placeholder="Ingrese la base" required>
+            </div>
+            <div class="campo">
+                <label for="altura">Altura:</label>
+                <input type="number" step="any" name="altura" id="altura" placeholder="Ingrese la altura" required>
+            </div>
+            <button type="submit" class="boton">Calcular</button>
+        </form>
+    </div>
+</body>
+
+</html>

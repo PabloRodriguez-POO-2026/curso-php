@@ -1,0 +1,1 @@
+<p class="resultado">Con <?php echo $grados; ?> °C, el tiempo es agradable.</p>

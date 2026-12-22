@@ -1,0 +1,1 @@
+<div class="pie"><?php echo CURSO; ?> · <?php echo ACADEMIA; ?></div>

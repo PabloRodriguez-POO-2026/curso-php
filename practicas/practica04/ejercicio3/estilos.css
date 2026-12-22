@@ -1,0 +1,19 @@
+
+
+body {
+    background-color: rgb(240, 240, 240);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caja1 {
+    border: 3px solid rgb(17, 161, 22);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+    background-color: rgb(119, 122, 119);
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
